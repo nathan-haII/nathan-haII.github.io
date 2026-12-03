@@ -78,6 +78,7 @@
   .scan { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: start; }
   @media (max-width: 860px) { .scan { grid-template-columns: 1fr; gap: 24px; } }
   @media (max-width: 600px) { .work { flex-basis: 88%; padding-right: 20px; } .work + .work { padding-left: 20px; scroll-margin-left: -20px; } .work:last-child { flex-basis: calc(100% + 20px); } }
+  .work:only-child { flex-basis: 100%; }
   .frame { background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; line-height: 0; }
   .frame img { width: 100%; height: auto; display: block; }
   figure { margin: 0; }
@@ -106,6 +107,15 @@
   .contact h2 { margin-bottom: 14px; }
   .contact a { font-weight: 600; }
   footer { padding: 28px 0 44px; color: var(--muted); font-size: 15px; }
+  .short { margin-bottom: 10px; }
+  .full { margin: 0 0 16px; }
+  .full summary { display: inline-block; cursor: pointer; list-style: none; color: var(--accent); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .full summary::-webkit-details-marker { display: none; }
+  .full summary:hover { color: var(--accent-soft); text-decoration-thickness: 2px; }
+  .full summary:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 3px; }
+  .full:not([open]) .s-less, .full[open] .s-more { display: none; }
+  .full > p:first-of-type { margin-top: 12px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 16px; }
 </style>
 </head>
 <body>
@@ -143,6 +153,7 @@
       <nav class="jump" aria-label="Project categories">
         <a href="#data-science">Data science and analytics</a>
         <a href="#computer-vision">Computer vision</a>
+        <a href="#web-simulation">Web and simulation</a>
         <a href="#github">Latest from GitHub</a>
       </nav>
 
@@ -159,11 +170,14 @@
           <div class="scan">
             <div>
               <h4>Blue Jays xwOBA tracker</h4>
-              <p>Compares each Blue Jays hitter’s actual wOBA with the wOBA his batted balls suggest (xwOBA), tests whether that gap carries over to the next season, and checks which stat predicts next season’s wOBA best. The pipeline downloads Baseball Savant and MLB Stats API data, cleans it, loads it into a SQLite database, uses SQL to pair each hitter’s season with the next, and scores the models on a held-out season. A Shiny app lets you explore every hitter.</p>
-              <p>Across 2,422 hitter-season pairs, the gap carried over with a slope of 0.22 and an R² of 0.05, so most of it is noise. A blend of last season’s wOBA and xwOBA had the lowest error when tested on the 2025 to 2026 seasons.</p>
+              <p class="short">Compares each Blue Jays hitter’s actual wOBA with the wOBA his batted balls suggest (xwOBA), and tests whether that gap carries over to the next season.</p>
               <p class="built">Built with R, SQL (SQLite), the tidyverse and Shiny.</p>
-              <!-- Replace this link with the repository URL once it is published -->
-              <p><a href="https://github.com/nathan-haII" target="_blank" rel="noopener">View the code on GitHub</a></p>
+              <details class="full">
+                <summary><span class="s-more">Read the full description</span><span class="s-less">Show less</span></summary>
+                <p>It also checks which stat predicts next season’s wOBA best. The pipeline downloads Baseball Savant and MLB Stats API data, cleans it, loads it into a SQLite database, uses SQL to pair each hitter’s season with the next, and scores the models on a held-out season. A Shiny app lets you explore every hitter.</p>
+                <p>Across 2,422 hitter-season pairs, the gap carried over with a slope of 0.22 and an R² of 0.05, so most of it is noise. A blend of last season’s wOBA and xwOBA had the lowest error when tested on the 2025 to 2026 seasons.</p>
+              </details>
+              <p><a href="https://github.com/nathan-haII/XwOBA-Tracker" target="_blank" rel="noopener">View the code on GitHub</a></p>
             </div>
             <figure>
               <div class="frame"><img src="XwOBA_figure_1.png" width="1500" height="713" loading="lazy" alt="Shiny app screenshot: a horizontal bar chart of 2026 Blue Jays hitters ranked by actual minus expected wOBA, with blue bars above zero and red bars below."></div>
@@ -185,10 +199,13 @@
         <article class="work scan">
           <div>
             <h4>Pitch mix by count</h4>
-            <p>A web app where you pick a team and a pitcher and see what he throws when he is ahead, even or behind in the count, split by left- and right-handed hitters. It shows the number of pitches behind every bar so small samples are easy to spot.</p>
+            <p class="short">A web app where you pick a team and a pitcher and see what he throws when he is ahead, even or behind in the count.</p>
             <p class="built">Built with Python, pandas and Streamlit.</p>
-            <!-- Replace this link with the repository URL or the live app link -->
-            <p><a href="https://github.com/nathan-haII" target="_blank" rel="noopener">View the code on GitHub</a></p>
+            <details class="full">
+              <summary><span class="s-more">Read the full description</span><span class="s-less">Show less</span></summary>
+              <p>The results are split by left- and right-handed hitters, and the number of pitches sits behind every bar so small samples are easy to spot. Counts are grouped into four situations: first pitch, ahead, even and behind.</p>
+            </details>
+            <p><a href="https://github.com/nathan-haII/pitch-mix-by-count" target="_blank" rel="noopener">View the code on GitHub</a></p>
           </div>
           <figure>
             <div class="frame"><img src="pitch-mix.png" width="1350" height="750" loading="lazy" alt="Stacked bar chart of Shohei Ohtani’s 2026 pitch mix in four count situations: first pitch, ahead, even and behind, with the number of pitches above each bar."></div>
@@ -210,9 +227,13 @@
         <article class="work scan">
           <div>
             <h4>Document Scanner</h4>
-            <p>A Python command-line tool that turns a photo of a document into a clean, flat, black-and-white scan. It finds the document’s edges, corrects the perspective so the page looks squared off, then applies adaptive thresholding.</p>
+            <p class="short">A Python command-line tool that turns a photo of a document into a clean, flat, black-and-white scan.</p>
             <p class="built">Built with Python, OpenCV, NumPy, scikit-image and imutils.</p>
-            <p><a href="https://github.com/nathan-haII" target="_blank" rel="noopener">View the code on GitHub</a></p>
+            <details class="full">
+              <summary><span class="s-more">Read the full description</span><span class="s-less">Show less</span></summary>
+              <p>It finds the document’s edges, corrects the perspective so the page looks squared off, then applies adaptive thresholding. The edges come from grayscale, blur and Canny edge detection, the document is the largest four-sided contour, and a four-point perspective transform flattens it into a top-down view.</p>
+            </details>
+            <p><a href="https://github.com/nathan-haII/Python-Image-Search" target="_blank" rel="noopener">View the code on GitHub</a></p>
           </div>
           <figure>
             <div class="frame"><img src="document-scanner-example.jpg" width="1000" height="729" loading="lazy" alt="Side-by-side comparison: a phone photo of a crumpled grocery receipt on a dark table, and the cleaned black-and-white top-down scan of it."></div>
@@ -222,8 +243,12 @@
 
         <article class="work">
           <h4>Ontario License Plate Scanner</h4>
-          <p>A classical computer vision pipeline that finds and reads Ontario license plates in photos, with no deep learning. It locates the plate with edge detection and connected components, separates the characters with adaptive thresholding, and classifies each 20×20 crop with a support vector classifier. A final step uses the plate format of four letters followed by three digits to fix confusable characters such as 0 and O, or 5 and S.</p>
+          <p class="short">A computer vision pipeline that finds and reads Ontario license plates in photos, with no deep learning.</p>
           <p class="built">Built with Python, scikit-image, scikit-learn, NumPy and Matplotlib.</p>
+          <details class="full">
+            <summary><span class="s-more">Read the full description</span><span class="s-less">Show less</span></summary>
+            <p>It locates the plate with edge detection and connected components, separates the characters with adaptive thresholding, and classifies each 20×20 crop with a support vector classifier. A final step uses the plate format of four letters followed by three digits to fix confusable characters such as 0 and O, or 5 and S.</p>
+          </details>
           <p><a href="https://github.com/nathan-haII/Ontario-License-Plate-Scanner" target="_blank" rel="noopener">View the code on GitHub</a></p>
           <div class="pair">
             <figure>
@@ -236,6 +261,28 @@
             </figure>
           </div>
         </article>
+        </div>
+      </div>
+
+      <!-- WEB AND SIMULATION -->
+      <div class="cat">
+        <header class="cat-head" id="web-simulation">
+          <h3>Web and simulation</h3>
+          <p>Interactive projects that run in the browser.</p>
+        </header>
+
+        <div class="track" tabindex="0" role="region" aria-label="Web and simulation projects">
+          <article class="work">
+            <h4>Ball physics engine</h4>
+            <p class="short">A physics simulation that runs in the browser. Click to drop balls of any size and mass into a box and watch them fall, bounce and collide.</p>
+            <p class="built">Built with JavaScript, HTML5 Canvas and CSS.</p>
+            <details class="full">
+              <summary><span class="s-more">Read the full description</span><span class="s-less">Show less</span></summary>
+              <p>Each ball has its own size, mass, bounciness and color. Every 20 milliseconds the engine applies gravity and air drag, then moves each ball with Verlet-style integration on both axes, using SI units with 1 pixel standing for 1 centimeter. Balls bounce off the four walls and lose energy according to their bounciness. When two balls collide, an impulse-based response changes their velocities and pushes them apart so the lighter ball moves more, and the less bouncy of the two sets how much energy is lost.</p>
+              <p>Sliders set a new ball’s radius, mass, bounciness and launch speed in each direction, and a faint preview with an arrow shows where it will start and which way it will go. Timing uses setInterval, so a future version could switch to requestAnimationFrame with a measured time step.</p>
+            </details>
+            <p class="actions"><a href="ball-physics/index.html" target="_blank" rel="noopener">Try the live demo</a><a href="https://github.com/nathan-haII/Basic-Physics-Engine" target="_blank" rel="noopener">View the code on GitHub</a></p>
+          </article>
         </div>
       </div>
 
@@ -255,8 +302,12 @@
           <article class="work scan">
             <div>
               <h4>Project name</h4>
-              <p>What it does and how it works.</p>
+              <p class="short">One or two sentences on what it does.</p>
               <p class="built">Built with ...</p>
+              <details class="full">
+                <summary><span class="s-more">Read the full description</span><span class="s-less">Show less</span></summary>
+                <p>The rest of the description.</p>
+              </details>
               <p><a href="REPO-URL" target="_blank" rel="noopener">View the code on GitHub</a></p>
             </div>
             <figure>
@@ -323,7 +374,41 @@
 <script>
 (function () {
   var box = document.getElementById('repos');
-  var skip = [/document.?scanner/i, /license.?plate/i, /readme/i, /\.github\.io$/i, /xwoba/i, /pitch.?mix/i];
+  var skip = [/document.?scanner/i, /license.?plate/i, /readme/i, /\.github\.io$/i, /xwoba/i, /pitch.?mix/i, /physics/i, /image.?search/i, /^plate-scanner$/i, /^tetris/i, /^skills-introduction/i];
+
+  /* Descriptions for repositories that appear in the feed, keyed by lowercase repo name. */
+  var info = {
+    'mlb-actual-vs-expected-woba': {
+      name: 'MLB actual vs. expected wOBA',
+      short: 'An R script that charts which Blue Jays hitters are getting better or worse results than their quality of contact suggests.',
+      tools: 'R',
+      full: 'It joins the Blue Jays roster from the MLB Stats API to Baseball Savant’s expected statistics for the 2026 season (at least 25 batted balls), then plots each hitter’s actual wOBA minus expected wOBA as a horizontal bar chart, sorted from the biggest over-performer to the biggest under-performer. The README lists the limits: small samples are noisy, xwOBA ignores factors like sprint speed and defensive positioning, and players acquired midseason include stats from their previous teams.'
+    },
+    'tutorial-examples': {
+      name: 'Java tutorial examples',
+      short: 'Small Java programs that practice object-oriented basics.',
+      tools: 'Java',
+      full: 'The programs are grouped by topic: first examples that read user input, classes and constructors, abstract classes and enums.'
+    },
+    'clientapp': {
+      name: 'Client app',
+      short: 'A PHP web app with an admin login for managing announcements and a Chromebook sign-out log.',
+      tools: 'PHP, JavaScript, HTML and SQL',
+      full: 'Admins log in with a username and password that PHP checks against a database, and only accounts with an admin role reach the admin panel. From there they can add, edit and delete announcements, and record, edit and delete Chromebook sign-outs with the time, student name, ID, Chromebook number and comments. The pages use PHP sessions and SQL queries to insert, update and delete records, and JavaScript stops incomplete announcement forms from being submitted.'
+    }
+  };
+
+  function moreText(text) {
+    var d = document.createElement('details');
+    d.className = 'full';
+    var sum = document.createElement('summary');
+    sum.innerHTML = '<span class="s-more">Read the full description</span><span class="s-less">Show less</span>';
+    var p = document.createElement('p');
+    p.textContent = text;
+    d.appendChild(sum);
+    d.appendChild(p);
+    return d;
+  }
 
   function show(text) {
     box.innerHTML = '';
@@ -348,23 +433,25 @@
     track.setAttribute('role', 'region');
     track.setAttribute('aria-label', 'GitHub repositories');
     list.forEach(function (r) {
-      var li = document.createElement('article');
-      var left = document.createElement('div');
+      var meta = info[r.name.toLowerCase()] || {};
+      var card = document.createElement('article');
       var h = document.createElement('h4');
       var a = document.createElement('a');
-      a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = title(r.name);
-      h.appendChild(a); left.appendChild(h);
-      if (r.language) {
-        var lang = document.createElement('p');
-        lang.className = 'built'; lang.textContent = r.language;
-        left.appendChild(lang);
-      }
-      var right = document.createElement('div');
+      a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = meta.name || title(r.name);
+      h.appendChild(a); card.appendChild(h);
       var d = document.createElement('p');
-      d.textContent = r.description || 'No description yet.';
-      right.appendChild(d);
-      li.appendChild(left); li.appendChild(right);
-      track.appendChild(li);
+      d.className = 'short';
+      d.textContent = meta.short || r.description || 'No description yet.';
+      card.appendChild(d);
+      var tools = meta.tools || [r.language].concat(r.topics || []).filter(Boolean).join(', ');
+      if (tools) {
+        var built = document.createElement('p');
+        built.className = 'built';
+        built.textContent = 'Built with ' + tools + '.';
+        card.appendChild(built);
+      }
+      if (meta.full) card.appendChild(moreText(meta.full));
+      track.appendChild(card);
     });
     box.innerHTML = '';
     box.appendChild(track);
