@@ -45,14 +45,32 @@
 
   section { padding: 72px 0 8px; }
   h2 { font: 700 clamp(30px, 4.5vw, 46px)/1.1 var(--display); letter-spacing: -.02em; margin: 0 0 30px; }
-  h3 { font: 700 24px/1.2 var(--display); letter-spacing: -.01em; margin: 0 0 12px; }
+  h3 { font: 700 clamp(26px, 3.4vw, 34px)/1.15 var(--display); letter-spacing: -.02em; margin: 0; }
+  h4 { font: 700 24px/1.2 var(--display); letter-spacing: -.01em; margin: 0 0 12px; }
   p { margin: 0 0 16px; max-width: 62ch; }
   .built { color: var(--muted); font-size: 16px; }
 
-  .work { border-top: 1px solid var(--rule); padding: 44px 0; }
-  .work:first-of-type { border-top: 0; padding-top: 0; }
-  .scan { display: grid; grid-template-columns: 5fr 7fr; gap: 44px; align-items: start; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: -8px 0 56px; font-weight: 600; }
+
+  .cat + .cat { margin-top: 88px; }
+  .cat-head { display: grid; grid-template-columns: 5fr 7fr auto; gap: 44px; align-items: baseline; padding-bottom: 14px; border-bottom: 2px solid var(--ink); margin-bottom: 36px; scroll-margin-top: 24px; }
+  .cat-head p { margin: 0; color: var(--muted); }
+  .pager { display: flex; gap: 8px; }
+  .pager[hidden] { display: none; }
+  .pager button { font: 600 16px/1 var(--body); color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+  .pager button:hover:not(:disabled) { background: var(--baby); }
+  .pager button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .pager button:disabled { color: var(--muted); border-color: var(--rule); cursor: default; }
+  @media (max-width: 860px) { .cat-head { grid-template-columns: 1fr; gap: 6px; } .pager { margin-top: 10px; } }
+
+  .track { display: flex; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 22px; scrollbar-width: thin; scrollbar-color: var(--baby-deep) var(--baby); }
+  .track:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .work { flex: 0 0 90%; min-width: 0; padding: 0 28px 0 0; border-right: 1px solid var(--rule); scroll-snap-align: start; }
+  .work + .work { padding-left: 28px; scroll-margin-left: -28px; }
+  .work:last-child { flex-basis: calc(100% + 28px); border-right: 0; padding-right: 0; }
+  .scan { display: grid; grid-template-columns: 5fr 7fr; gap: 32px; align-items: start; }
   @media (max-width: 860px) { .scan { grid-template-columns: 1fr; gap: 24px; } }
+  @media (max-width: 600px) { .work { flex-basis: 88%; padding-right: 20px; } .work + .work { padding-left: 20px; scroll-margin-left: -20px; } .work:last-child { flex-basis: calc(100% + 20px); } }
   .frame { background: #fff; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; line-height: 0; }
   .frame img { width: 100%; height: auto; display: block; }
   figure { margin: 0; }
@@ -61,12 +79,9 @@
   .pair.even { grid-template-columns: 1fr 1fr; }
   @media (max-width: 600px) { .pair, .pair.even { grid-template-columns: 1fr; } }
 
-  .rows { list-style: none; margin: 0; padding: 0; }
-  .rows li { display: grid; grid-template-columns: 5fr 7fr; gap: 44px; padding: 26px 0; border-top: 1px solid var(--rule); }
-  .rows li:last-child { border-bottom: 1px solid var(--rule); }
+  .rows { gap: 24px; }
+  .rows article { flex: 0 0 min(320px, 80%); padding-top: 14px; border-top: 1px solid var(--ink); scroll-snap-align: start; }
   .rows p { margin: 0 0 8px; }
-  @media (max-width: 860px) { .rows li { grid-template-columns: 1fr; gap: 8px; } }
-  .sub { margin: 56px 0 18px; font: 700 22px/1.2 var(--display); }
 
   .about { display: grid; grid-template-columns: 7fr 5fr; gap: 56px; }
   @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 32px; } }
@@ -112,81 +127,143 @@
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
+      <nav class="jump" aria-label="Project categories">
+        <a href="#data-science">Data science and analytics</a>
+        <a href="#computer-vision">Computer vision</a>
+        <a href="#github">Latest from GitHub</a>
+      </nav>
 
-      <article class="work">
-        <div class="scan">
+      <!-- DATA SCIENCE -->
+      <div class="cat">
+        <header class="cat-head" id="data-science">
+          <h3>Data science and analytics</h3>
+          <p>Baseball data in, models and dashboards out.</p>
+        </header>
+
+        <div class="track" tabindex="0" role="region" aria-label="Data science and analytics projects">
+
+        <article class="work">
+          <div class="scan">
+            <div>
+              <h4>Blue Jays xwOBA tracker</h4>
+              <p>Compares each Blue Jays hitter’s actual wOBA with the wOBA his batted balls suggest (xwOBA), tests whether that gap carries over to the next season, and checks which stat predicts next season’s wOBA best. The pipeline downloads Baseball Savant and MLB Stats API data, cleans it, loads it into a SQLite database, uses SQL to pair each hitter’s season with the next, and scores the models on a held-out season. A Shiny app lets you explore every hitter.</p>
+              <p>Across 2,422 hitter-season pairs, the gap carried over with a slope of 0.22 and an R² of 0.05, so most of it is noise. A blend of last season’s wOBA and xwOBA had the lowest error when tested on the 2025 to 2026 seasons.</p>
+              <p class="built">Built with R, SQL (SQLite), the tidyverse and Shiny.</p>
+              <!-- Replace this link with the repository URL once it is published -->
+              <p><a href="https://github.com/nathan-haII" target="_blank" rel="noopener">View the code on GitHub</a></p>
+            </div>
+            <figure>
+              <div class="frame"><img src="XwOBA_figure_1.png" width="1500" height="713" loading="lazy" alt="Shiny app screenshot: a horizontal bar chart of 2026 Blue Jays hitters ranked by actual minus expected wOBA, with blue bars above zero and red bars below."></div>
+              <figcaption>The team view. Each bar is a 2026 Blue Jays hitter’s actual wOBA minus expected wOBA. Blue bars beat their quality of contact and red bars fell short.</figcaption>
+            </figure>
+          </div>
+          <div class="pair even">
+            <figure>
+              <div class="frame"><img src="XwOBA_figure_2.png" width="1500" height="787" loading="lazy" alt="Shiny app screenshot: a line chart of one hitter’s wOBA and xwOBA by season, with a table of batted balls, wOBA, xwOBA and gap below it."></div>
+              <figcaption>The player view shows wOBA and xwOBA by season, with a projection for next season.</figcaption>
+            </figure>
+            <figure>
+              <div class="frame"><img src="XwOBA_figure_3.png" width="1500" height="401" loading="lazy" alt="Shiny app screenshot: a table comparing four predictors of next-season wOBA by error, above a sentence describing the test and the 2,422 hitter-season pairs."></div>
+              <figcaption>The model tab compares four ways of predicting next season’s wOBA and reports how much the gap carried over.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="work scan">
           <div>
-            <h3>Blue Jays xwOBA tracker</h3>
-            <p>Compares each Blue Jays hitter’s actual wOBA with the wOBA his batted balls suggest (xwOBA), tests whether that gap carries over to the next season, and checks which stat predicts next season’s wOBA best. The pipeline downloads Baseball Savant and MLB Stats API data, cleans it, loads it into a SQLite database, uses SQL to pair each hitter’s season with the next, and scores the models on a held-out season. A Shiny app lets you explore every hitter.</p>
-            <p>Across 2,422 hitter-season pairs, the gap carried over with a slope of 0.22 and an R² of 0.05, so most of it is noise. A blend of last season’s wOBA and xwOBA had the lowest error when tested on the 2025 to 2026 seasons.</p>
-            <p class="built">Built with R, SQL (SQLite), the tidyverse and Shiny.</p>
-            <!-- Replace this link with the repository URL once it is published -->
+            <h4>Pitch mix by count</h4>
+            <p>A web app where you pick a team and a pitcher and see what he throws when he is ahead, even or behind in the count, split by left- and right-handed hitters. It shows the number of pitches behind every bar so small samples are easy to spot.</p>
+            <p class="built">Built with Python, pandas and Streamlit.</p>
+            <!-- Replace this link with the repository URL or the live app link -->
             <p><a href="https://github.com/nathan-haII" target="_blank" rel="noopener">View the code on GitHub</a></p>
           </div>
           <figure>
-            <div class="frame"><img src="XwOBA_figure_1.png" width="1500" height="713" loading="lazy" alt="Shiny app screenshot: a horizontal bar chart of 2026 Blue Jays hitters ranked by actual minus expected wOBA, with blue bars above zero and red bars below."></div>
-            <figcaption>The team view. Each bar is a 2026 Blue Jays hitter’s actual wOBA minus expected wOBA. Blue bars beat their quality of contact and red bars fell short.</figcaption>
+            <div class="frame"><img src="pitch-mix.png" width="1350" height="750" loading="lazy" alt="Stacked bar chart of Shohei Ohtani’s 2026 pitch mix in four count situations: first pitch, ahead, even and behind, with the number of pitches above each bar."></div>
+            <figcaption>Shohei Ohtani’s 2026 pitch mix in each count situation. He threw his splitter 17.8% of the time when ahead, compared with 3% to 6.5% in the other situations.</figcaption>
           </figure>
+        </article>
         </div>
-        <div class="pair even">
-          <figure>
-            <div class="frame"><img src="XwOBA_figure_2.png" width="1500" height="787" loading="lazy" alt="Shiny app screenshot: a line chart of one hitter’s wOBA and xwOBA by season, with a table of batted balls, wOBA, xwOBA and gap below it."></div>
-            <figcaption>The player view shows wOBA and xwOBA by season, with a projection for next season.</figcaption>
-          </figure>
-          <figure>
-            <div class="frame"><img src="XwOBA_figure_3.png" width="1500" height="401" loading="lazy" alt="Shiny app screenshot: a table comparing four predictors of next-season wOBA by error, above a sentence describing the test and the 2,422 hitter-season pairs."></div>
-            <figcaption>The model tab compares four ways of predicting next season’s wOBA and reports how much the gap carried over.</figcaption>
-          </figure>
-        </div>
-      </article>
+      </div>
 
-      <article class="work scan">
-        <div>
-          <h3>Pitch mix by count</h3>
-          <p>A web app where you pick a team and a pitcher and see what he throws when he is ahead, even or behind in the count, split by left- and right-handed hitters. It shows the number of pitches behind every bar so small samples are easy to spot.</p>
-          <p class="built">Built with Python, pandas and Streamlit.</p>
-          <!-- Replace this link with the repository URL or the live app link -->
-          <p><a href="https://github.com/nathan-haII" target="_blank" rel="noopener">View the code on GitHub</a></p>
-        </div>
-        <figure>
-          <div class="frame"><img src="pitch-mix.png" width="1350" height="750" loading="lazy" alt="Stacked bar chart of Shohei Ohtani’s 2026 pitch mix in four count situations: first pitch, ahead, even and behind, with the number of pitches above each bar."></div>
-          <figcaption>Shohei Ohtani’s 2026 pitch mix in each count situation. He threw his splitter 17.8% of the time when ahead, compared with 3% to 6.5% in the other situations.</figcaption>
-        </figure>
-      </article>
+      <!-- COMPUTER VISION -->
+      <div class="cat">
+        <header class="cat-head" id="computer-vision">
+          <h3>Computer vision</h3>
+          <p>Classical image processing in Python, with no deep learning.</p>
+        </header>
 
-      <article class="work scan">
-        <div>
-          <h3>Document Scanner</h3>
-          <p>A Python command-line tool that turns a photo of a document into a clean, flat, black-and-white scan. It finds the document’s edges, corrects the perspective so the page looks squared off, then applies adaptive thresholding.</p>
-          <p class="built">Built with Python, OpenCV, NumPy, scikit-image and imutils.</p>
-          <p><a href="https://github.com/nathan-haII" target="_blank" rel="noopener">View the code on GitHub</a></p>
-        </div>
-        <figure>
-          <div class="frame"><img src="document-scanner-example.jpg" width="1000" height="729" loading="lazy" alt="Side-by-side comparison: a phone photo of a crumpled grocery receipt on a dark table, and the cleaned black-and-white top-down scan of it."></div>
-          <figcaption>Input photo on the left, scanned output on the right.</figcaption>
-        </figure>
-      </article>
+        <div class="track" tabindex="0" role="region" aria-label="Computer vision projects">
 
-      <article class="work">
-        <h3>Ontario License Plate Scanner</h3>
-        <p>A classical computer vision pipeline that finds and reads Ontario license plates in photos, with no deep learning. It locates the plate with edge detection and connected components, separates the characters with adaptive thresholding, and classifies each 20×20 crop with a support vector classifier. A final step uses the plate format of four letters followed by three digits to fix confusable characters such as 0 and O, or 5 and S.</p>
-        <p class="built">Built with Python, scikit-image, scikit-learn, NumPy and Matplotlib.</p>
-        <p><a href="https://github.com/nathan-haII/Ontario-License-Plate-Scanner" target="_blank" rel="noopener">View the code on GitHub</a></p>
-        <div class="pair">
+        <article class="work scan">
+          <div>
+            <h4>Document Scanner</h4>
+            <p>A Python command-line tool that turns a photo of a document into a clean, flat, black-and-white scan. It finds the document’s edges, corrects the perspective so the page looks squared off, then applies adaptive thresholding.</p>
+            <p class="built">Built with Python, OpenCV, NumPy, scikit-image and imutils.</p>
+            <p><a href="https://github.com/nathan-haII" target="_blank" rel="noopener">View the code on GitHub</a></p>
+          </div>
           <figure>
-            <div class="frame"><img src="plate-localization.png" width="340" height="419" loading="lazy" alt="Grayscale photo of the rear of an SUV with two red boxes drawn on it: one around the license plate and one around the badge above it."></div>
-            <figcaption>Localization. The badge is a false positive, so the pipeline keeps the region that yields seven characters.</figcaption>
+            <div class="frame"><img src="document-scanner-example.jpg" width="1000" height="729" loading="lazy" alt="Side-by-side comparison: a phone photo of a crumpled grocery receipt on a dark table, and the cleaned black-and-white top-down scan of it."></div>
+            <figcaption>Input photo on the left, scanned output on the right.</figcaption>
           </figure>
-          <figure>
-            <div class="frame"><img src="plate-segmentation.png" width="549" height="250" loading="lazy" alt="Black-and-white thresholded crop of a license plate with red boxes around each of the seven characters."></div>
-            <figcaption>Segmentation. Seven characters are isolated and resized to 20×20 for the classifier.</figcaption>
-          </figure>
-        </div>
-      </article>
+        </article>
 
-      <h3 class="sub">Latest from GitHub</h3>
-      <div id="repos" aria-live="polite"><p>Loading repositories.</p></div>
-      <p><a href="https://github.com/nathan-haII?tab=repositories" target="_blank" rel="noopener">See all repositories</a></p>
+        <article class="work">
+          <h4>Ontario License Plate Scanner</h4>
+          <p>A classical computer vision pipeline that finds and reads Ontario license plates in photos, with no deep learning. It locates the plate with edge detection and connected components, separates the characters with adaptive thresholding, and classifies each 20×20 crop with a support vector classifier. A final step uses the plate format of four letters followed by three digits to fix confusable characters such as 0 and O, or 5 and S.</p>
+          <p class="built">Built with Python, scikit-image, scikit-learn, NumPy and Matplotlib.</p>
+          <p><a href="https://github.com/nathan-haII/Ontario-License-Plate-Scanner" target="_blank" rel="noopener">View the code on GitHub</a></p>
+          <div class="pair">
+            <figure>
+              <div class="frame"><img src="plate-localization.png" width="340" height="419" loading="lazy" alt="Grayscale photo of the rear of an SUV with two red boxes drawn on it: one around the license plate and one around the badge above it."></div>
+              <figcaption>Localization. The badge is a false positive, so the pipeline keeps the region that yields seven characters.</figcaption>
+            </figure>
+            <figure>
+              <div class="frame"><img src="plate-segmentation.png" width="549" height="250" loading="lazy" alt="Black-and-white thresholded crop of a license plate with red boxes around each of the seven characters."></div>
+              <figcaption>Segmentation. Seven characters are isolated and resized to 20×20 for the classifier.</figcaption>
+            </figure>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <!--
+        TO ADD A NEW CATEGORY (for example, Full stack): copy this block, place it above the
+        "Latest from GitHub" block, give the header a new id, and add a matching link to the
+        <nav class="jump"> list above. Also add its repo name to the `skip` list in the script
+        at the bottom so the GitHub feed does not repeat it.
+        To add another project to an existing category, copy an <article class="work"> inside its track.
+
+        <div class="cat">
+          <header class="cat-head" id="full-stack">
+            <h3>Full stack</h3>
+            <p>One-line description of this category.</p>
+          </header>
+          <div class="track" tabindex="0" role="region" aria-label="Full stack projects">
+          <article class="work scan">
+            <div>
+              <h4>Project name</h4>
+              <p>What it does and how it works.</p>
+              <p class="built">Built with ...</p>
+              <p><a href="REPO-URL" target="_blank" rel="noopener">View the code on GitHub</a></p>
+            </div>
+            <figure>
+              <div class="frame"><img src="image.png" width="1000" height="600" loading="lazy" alt="Describe the image."></div>
+              <figcaption>Caption.</figcaption>
+            </figure>
+          </article>
+          </div>
+        </div>
+      -->
+
+      <!-- LATEST FROM GITHUB -->
+      <div class="cat">
+        <header class="cat-head" id="github">
+          <h3>Latest from GitHub</h3>
+          <p>Other repositories, pulled live from my GitHub account.</p>
+        </header>
+        <div id="repos" aria-live="polite"><p>Loading repositories.</p></div>
+        <p style="margin-top:20px"><a href="https://github.com/nathan-haII?tab=repositories" target="_blank" rel="noopener">See all repositories</a></p>
+      </div>
     </div>
   </section>
 
@@ -250,12 +327,15 @@
     }).slice(0, 5);
     if (!list.length) { show('No other public repositories yet.'); return; }
 
-    var ul = document.createElement('ul');
-    ul.className = 'rows';
+    var track = document.createElement('div');
+    track.className = 'track rows';
+    track.tabIndex = 0;
+    track.setAttribute('role', 'region');
+    track.setAttribute('aria-label', 'GitHub repositories');
     list.forEach(function (r) {
-      var li = document.createElement('li');
+      var li = document.createElement('article');
       var left = document.createElement('div');
-      var h = document.createElement('h3');
+      var h = document.createElement('h4');
       var a = document.createElement('a');
       a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = title(r.name);
       h.appendChild(a); left.appendChild(h);
@@ -269,10 +349,11 @@
       d.textContent = r.description || 'No description yet.';
       right.appendChild(d);
       li.appendChild(left); li.appendChild(right);
-      ul.appendChild(li);
+      track.appendChild(li);
     });
     box.innerHTML = '';
-    box.appendChild(ul);
+    box.appendChild(track);
+    document.dispatchEvent(new Event('tracks:changed'));
   }
 
   var cached = null;
@@ -286,6 +367,60 @@
       render(data);
     })
     .catch(function () { show('Repositories could not be loaded. Use the link below to see them on GitHub.'); });
+})();
+</script>
+<script>
+(function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function trackOf(cat) { return cat.querySelector('.track'); }
+
+  function refresh(cat) {
+    var pager = cat.querySelector('.pager');
+    if (!pager) return;
+    var t = trackOf(cat);
+    if (!t) { pager.hidden = true; return; }
+    var max = t.scrollWidth - t.clientWidth;
+    pager.hidden = max <= 1;
+    pager.children[0].disabled = t.scrollLeft <= 1;
+    pager.children[1].disabled = t.scrollLeft >= max - 1;
+  }
+
+  function refreshAll() { document.querySelectorAll('.cat').forEach(refresh); }
+
+  function move(cat, dir) {
+    var t = trackOf(cat);
+    if (!t || !t.firstElementChild) return;
+    var gap = parseFloat(getComputedStyle(t).columnGap) || 0;
+    var step = t.firstElementChild.getBoundingClientRect().width + gap;
+    t.scrollBy({ left: dir * step, behavior: calm.matches ? 'auto' : 'smooth' });
+  }
+
+  document.querySelectorAll('.cat').forEach(function (cat) {
+    var head = cat.querySelector('.cat-head');
+    if (!head) return;
+    var pager = document.createElement('div');
+    pager.className = 'pager';
+    pager.hidden = true;
+    [['Previous', -1], ['Next', 1]].forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = b[0];
+      btn.setAttribute('aria-label', b[0] + ' project');
+      btn.addEventListener('click', function () { move(cat, b[1]); });
+      pager.appendChild(btn);
+    });
+    head.appendChild(pager);
+  });
+
+  document.addEventListener('scroll', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('track')) refresh(t.closest('.cat'));
+  }, true);
+  window.addEventListener('resize', refreshAll);
+  window.addEventListener('load', refreshAll);
+  document.addEventListener('tracks:changed', refreshAll);
+  refreshAll();
 })();
 </script>
 </body>
